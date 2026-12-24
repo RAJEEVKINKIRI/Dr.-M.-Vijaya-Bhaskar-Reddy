@@ -1,105 +1,159 @@
 
-// DARK / LIGHT MODE
+// ========================================
+// DARK / LIGHT THEME TOGGLE
+// ========================================
+
 const themeToggle = document.getElementById("themeToggle");
 
-const savedTheme = localStorage.getItem("swetha-theme");
+const savedTheme = localStorage.getItem("mvbr-theme");
 
-if (savedTheme) {
-  document.documentElement.setAttribute("data-theme", savedTheme);
-  themeToggle.textContent = savedTheme === "dark" ? "☀" : "☾";
+if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeToggle.textContent = "☀";
 }
 
 themeToggle.addEventListener("click", () => {
-  const currentTheme =
-    document.documentElement.getAttribute("data-theme");
 
-  const newTheme = currentTheme === "dark" ? "light" : "dark";
+    const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
 
-  if (newTheme === "light") {
-    document.documentElement.removeAttribute("data-theme");
-  } else {
-    document.documentElement.setAttribute("data-theme", newTheme);
-  }
+    if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
 
-  localStorage.setItem("swetha-theme", newTheme);
+        localStorage.setItem("mvbr-theme", "light");
 
-  themeToggle.textContent =
-    newTheme === "dark" ? "☀" : "☾";
+        themeToggle.textContent = "☾";
+
+    } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+
+        localStorage.setItem("mvbr-theme", "dark");
+
+        themeToggle.textContent = "☀";
+    }
+
 });
 
 
+// ========================================
 // MOBILE NAVIGATION
+// ========================================
+
 const menuToggle = document.getElementById("menuToggle");
+
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
 
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+    const open = navLinks.classList.toggle("open");
+
+    menuToggle.textContent = open ? "✕" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
 });
 
 
-// CLOSE MOBILE MENU AFTER CLICKING
+// ========================================
+// CLOSE MOBILE MENU AFTER CLICK
+// ========================================
+
 document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
 });
 
 
-// ACTIVE NAVIGATION
+// ========================================
+// ACTIVE NAVIGATION HIGHLIGHT
+// ========================================
+
 const sections = document.querySelectorAll("main section[id]");
-const navigationLinks = document.querySelectorAll(".nav-links a");
+
+const links = document.querySelectorAll(".nav-links a");
 
 function updateNavigation() {
-  let currentSection = "";
 
-  sections.forEach(section => {
-    const sectionTop = section.getBoundingClientRect().top;
+    let current = "";
 
-    if (sectionTop <= 160) {
-      currentSection = section.id;
-    }
-  });
+    sections.forEach(section => {
 
-  navigationLinks.forEach(link => {
-    const isActive = link.getAttribute("href") === "#" + currentSection;
+        if (section.getBoundingClientRect().top <= 170) {
+            current = section.id;
+        }
 
-    link.classList.toggle("active", isActive);
+    });
 
-    if (isActive) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
+    links.forEach(link => {
+
+        const active =
+            link.getAttribute("href") === `#${current}`;
+
+        link.classList.toggle("active", active);
+
+        if (active) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
 }
 
 window.addEventListener("scroll", updateNavigation, {
-  passive: true
+    passive: true
 });
 
 updateNavigation();
 
 
-// BACK TO TOP
+// ========================================
+// BACK TO TOP BUTTON
+// ========================================
+
 const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
-  backTop.classList.toggle("visible", window.scrollY > 450);
+
+    backTop.classList.toggle(
+        "visible",
+        window.scrollY > 450
+    );
+
 }, { passive: true });
 
+
 backTop.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 });
 
 
+// ========================================
 // AUTOMATIC COPYRIGHT YEAR
+// ========================================
+
 document.getElementById("year").textContent =
-  new Date().getFullYear();
+    new Date().getFullYear();
+
+
+// ========================================
+// END OF SCRIPT
+// ========================================
